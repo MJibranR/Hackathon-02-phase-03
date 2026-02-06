@@ -1,0 +1,120 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "add_task",
+      "description": "Adds a new task for the specified user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user for whom to add the task."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title or content of the task."
+          },
+          "description": {
+            "type": "string",
+            "description": "An optional detailed description for the task."
+          }
+        },
+        "required": ["user_id", "title"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_tasks",
+      "description": "Lists tasks for the specified user, optionally filtered by status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user whose tasks to list."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "completed", "all"],
+            "description": "Filter tasks by status (pending, completed, or all). Defaults to pending."
+          }
+        },
+        "required": ["user_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "complete_task",
+      "description": "Marks a specified task as complete for a user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user who owns the task."
+          },
+          "task_id": {
+            "type": "integer",
+            "description": "The ID of the task to mark as complete."
+          }
+        },
+        "required": ["user_id", "task_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_task",
+      "description": "Deletes a specified task for a user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user who owns the task."
+          },
+          "task_id": {
+            "type": "integer",
+            "description": "The ID of the task to delete."
+          }
+        },
+        "required": ["user_id", "task_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_task",
+      "description": "Updates the title or description of a specified task for a user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user who owns the task."
+          },
+          "task_id": {
+            "type": "integer",
+            "description": "The ID of the task to update."
+          },
+          "title": {
+            "type": "string",
+            "description": "The new title for the task (optional)."
+          },
+          "description": {
+            "type": "string",
+            "description": "The new description for the task (optional)."
+          }
+        },
+        "required": ["user_id", "task_id"]
+      }
+    }
+  }
+]
